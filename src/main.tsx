@@ -1,0 +1,2 @@
+import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import './index.css';
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><><svg className="ambient-waves" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true"><path className="ambient-wave wave-sage" d="M0 130 C180 50 330 230 540 130 S900 60 1120 140 S1330 210 1440 120 V500 H0Z"/><path className="ambient-wave wave-peach" d="M0 230 C190 140 340 320 590 220 S910 170 1100 260 S1300 320 1440 220 V500 H0Z"/></svg><App/></></React.StrictMode>);

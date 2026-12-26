@@ -1,0 +1,2 @@
+export type MascotMood='hello'|'greeting'|'happy'|'cheering'|'calm'|'thinking'|'encouraging'|'celebrate'|'celebration'|'idle'|'break';
+export const animationForMood:Partial<Record<MascotMood,string>>={hello:'greeting-wave',greeting:'greeting-wave',happy:'celebrate',cheering:'celebrate',calm:'calm-breathing',thinking:'thinking',encouraging:'encouragement',celebrate:'celebrate',celebration:'celebrate',break:'calm-breathing'};

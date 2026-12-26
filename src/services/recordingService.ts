@@ -1,0 +1,8 @@
+import type { ReadingClip } from '../types';
+const STORE='clips';
+function openDb(email='parent@demo.local'){return new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open(`suped-kids-recordings-${encodeURIComponent(email.trim().toLowerCase())}`,1);request.onupgradeneeded=()=>request.result.createObjectStore(STORE,{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+export async function saveRecording(meta:ReadingClip,blob:Blob,email?:string){const db=await openDb(email);await new Promise<void>((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({meta,blob});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});db.close();}
+export async function loadRecording(id:string,email?:string):Promise<Blob|null>{const db=await openDb(email);const out=await new Promise<Blob|null>((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve((req.result?.blob as Blob)??null);req.onerror=()=>reject(req.error);});db.close();return out;}
+export async function deleteAllRecordings(email?:string){if(!('indexedDB'in window))return;await new Promise<void>(resolve=>{const request=indexedDB.deleteDatabase(`suped-kids-recordings-${encodeURIComponent((email??'parent@demo.local').trim().toLowerCase())}`);request.onsuccess=request.onerror=request.onblocked=()=>resolve();});}
+
+export async function deleteRecording(id:string,email?:string){const db=await openDb(email);await new Promise<void>((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});db.close();}
