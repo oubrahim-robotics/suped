@@ -36,8 +36,12 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Support page refreshes
-        run: cp dist/index.html dist/404.html
+      - name: Create portal entry pages
+        run: |
+          for route in kids parent therapist; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
